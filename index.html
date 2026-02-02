@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Shiva 💖</title>
+
+<style>
+body{
+margin:0;
+background:black;
+font-family:Arial;
+color:#ff8fd8;
+overflow:hidden;
+text-align:center;
+position:relative;
+}
+
+.scene{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+opacity:0;
+transition:opacity 1s;
+}
+
+.scene.active{ opacity:1; }
+
+button{
+padding:15px 25px;
+margin:10px;
+font-size:18px;
+border:none;
+border-radius:25px;
+background:#ff4db8;
+color:white;
+cursor:pointer;
+
+button{
+position:relative;
+z-index:10;
+}
+
+img{
+max-width:260px;
+border-radius:12px;
+margin:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SCENE 1 -->
+<div class="scene active" id="s1">
+<img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+<h2>I wanna ask something… 🥺💖</h2>
+<button onclick="next(2)">Next</button>
+</div>
+
+<!-- SCENE 2 -->
+<div class="scene" id="s2">
+<img src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif">
+<h2>
+Shiva, mi amor… 🥺💖 <br>
+Will you be my Valentine and keep choosing me,<br>
+today, tomorrow, and always? 💞✨
+</h2>
+
+<button onclick="yes()">YES 💖</button>
+<button id="noBtn" onmouseover="runNo()" onclick="noTry()">NO 😌</button>
+<p id="noText"></p>
+</div>
+
+<!-- SCENE 3 YES -->
+<div class="scene" id="s3">
+<div style="display:flex;gap:20px;">
+<img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+<div>
+<h2>Correct answer 😌💖</h2>
+<p>You’ll be rewarded handsomely for this ✨</p>
+</div>
+<img src="https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif">
+</div>
+
+<button onclick="next(4)">Claim Gifts 🎁</button>
+</div>
+
+<!-- SCENE 4 LOVE LETTER -->
+<div class="scene" id="s4">
+<h2>Gift 1 💌</h2>
+
+<img id="letterImg"
+src="IMAGE1_HERE"
+onclick="nextLetter()">
+
+<p>Click letter 💖</p>
+<button onclick="next(5)">Next Gift 💐</button>
+</div>
+
+<!-- SCENE 5 FLOWERS -->
+<div class="scene" id="s5">
+<h2>Here’s your second gift… 💐</h2>
+
+<img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+
+<img src="FLOWER_IMAGE_HERE">
+
+<button onclick="next(6)">Final 💋</button>
+</div>
+
+<!-- SCENE 6 END -->
+<div class="scene" id="s6">
+<img src="https://media.giphy.com/media/4Zo41lhzKt6iZ8xff9/giphy.gif">
+
+<h2>
+Thank you for being here for me 💖 <br>
+And for accepting my love 🥺✨
+</h2>
+
+<img src="https://media.giphy.com/media/ICOgUNjpvO0PC/giphy.gif">
+</div>
+
+<audio id="song">
+<source src="PUT_MP3_LINK_HERE" type="audio/mp3">
+</audio>
+
+<script>
+
+let noCount=0;
+let letterStep=1;
+
+function next(n){
+document.querySelectorAll(".scene").forEach(s=>s.classList.remove("active"));
+document.getElementById("s"+n).classList.add("active");
+}
+
+function yes(){
+document.getElementById("song").play();
+next(3);
+}
+
+function runNo(){
+let b=document.getElementById("noBtn");
+b.style.position="absolute";
+b.style.left=Math.random()*80+"%";
+b.style.top=Math.random()*80+"%";
+}
+
+function noTry(){
+noCount++;
+if(noCount>1){
+document.getElementById("noText").innerText=
+"So you don’t love me anymore? 🥺💔";
+}
+}
+
+function nextLetter(){
+letterStep++;
+if(letterStep==2){
+document.getElementById("letterImg").src="IMAGE2_HERE";
+}
+if(letterStep==3){
+document.getElementById("letterImg").src="IMAGE3_HERE";
+}
+}
+
+</script>
+
+</body>
+</html>
